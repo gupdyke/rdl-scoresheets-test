@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RDL Scoresheets (test)</title>
-  <link rel="stylesheet" href="style.css?v=20261203155630">
+  <link rel="stylesheet" href="style.css?v=20261203170237">
 </head>
 <body>
   <header>
@@ -44,8 +44,10 @@
     </div>
     <div class="popup-section">
       <h3>Get them by email</h3>
-      <p>Enter your email address and division under <b>Get the scoresheets by email</b>,
-        complete the "I'm not a robot" check and tap <b>Sign up</b>. You'll get an email
+      <p>Enter your email address, division and team under <b>Get the scoresheets by email</b>,
+        complete the "I'm not a robot" check and tap <b>Sign up</b>. With a team picked, the
+        email comes only in weeks your team plays (not on its bye week, or once it's out of the
+        tournament); pick <b>Not on a team</b> to get every week. You'll get an email
         with a link: open it and tap <b>Confirm</b>. Sign-ups are reviewed before anyone
         is added to the mailing list.</p>
     </div>
@@ -69,10 +71,11 @@
 
   <section class="panel">
     <h2>Get the scoresheets by email</h2>
-    <p class="sub">Each week's scoresheets for your division, emailed to you before the matches.</p>
+    <p class="sub">Each week's scoresheets for your division, emailed to you before the matches your team plays.</p>
     <form id="signup" novalidate>
       <label>Email <input type="email" id="email" autocomplete="email" required placeholder="you@example.com"></label>
       <label>Division <select id="signup-division" required></select></label>
+      <label>Team <select id="signup-team" required></select></label>
       <div id="turnstile"></div>
       <button type="submit">Sign up</button>
       <p id="signup-msg" role="status"></p>
@@ -81,10 +84,10 @@
   </section>
 
   <p class="more-tools"><strong>More free tools for darts players:</strong><br><a href="https://gupdyke.github.io/rdl-stats/" target="_blank" rel="noopener">RDL Newsletter Reader</a> (League Stats, Schedules and more)<br><a href="https://gupdyke.github.io/self-checkout/" target="_blank" rel="noopener">Self Checkout</a> (Customizable routes and strategy for smart '01 gameplay)</p>
-  <footer class="stamp">Updated Dec 3, 2026 10:56 AM<br>© 2026 Gerald L. Updyke · <a href="LICENSE.txt">License</a></footer>
+  <footer class="stamp">Updated Dec 3, 2026 12:02 PM<br>© 2026 Gerald L. Updyke · <a href="LICENSE.txt">License</a></footer>
 
-  <script>window.SCORESHEETS = {"public": true, "version": "20261203155630", "signupURL": "https://rdl-signups.rdl-signups-worker.workers.dev", "turnstileSiteKey": "0x4AAAAAAFPqkSKON-LGIh86"};</script>
+  <script>window.SCORESHEETS = {"public": true, "version": "20261203170237", "signupURL": "https://rdl-signups.rdl-signups-worker.workers.dev", "turnstileSiteKey": "0x4AAAAAAFPqkSKON-LGIh86"};</script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-  <script src="app.js?v=20261203155630" defer></script>
+  <script src="app.js?v=20261203170237" defer></script>
 </body>
 </html>

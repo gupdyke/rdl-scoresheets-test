@@ -127,13 +127,26 @@ function setupTurnstile() {
   go();
 }
 
+// The sign-up's Team list: the picked division's teams by name (names, not codes: codes
+// change each season), then "Not on a team" (every week). Starts on the team picked above
+// when it's in that division.
+const NO_TEAM = "-";
+function fillSignupTeams() {
+  const d = $("signup-division").value, mine = $("team").value;
+  const teams = catalog.teams[d] || [];
+  const pre = teams.find((t) => t.code === mine)?.name || "";
+  fill($("signup-team"), d ? [["", "Choose…"], ...teams.map((t) => [t.name, team(t.code, t.name)]),
+    [NO_TEAM, "Not on a team (every week)"]] : [["", "Choose a division first"]], pre);
+}
+
 async function signup(e) {
   e.preventDefault();
   const msg = $("signup-msg");
-  const email = $("email").value.trim(), division = $("signup-division").value;
+  const email = $("email").value.trim(), division = $("signup-division").value, teamPick = $("signup-team").value;
   if (!email || !$("email").checkValidity()) { msg.className = "err"; msg.textContent = "Please enter a valid email address."; return; }
   if (!division) { msg.className = "err"; msg.textContent = "Please choose your division."; return; }
-  const body = { email, division };
+  if (!teamPick) { msg.className = "err"; msg.textContent = "Please choose your team (or Not on a team)."; return; }
+  const body = { email, division, team: teamPick === NO_TEAM ? "" : teamPick };
   if (CFG.public) {
     body.turnstile = window.turnstile ? turnstile.getResponse(turnstileId) : "";
     if (!body.turnstile) { msg.className = "err"; msg.textContent = "Please complete the \"I'm not a robot\" check first."; return; }
@@ -194,6 +207,8 @@ async function start() {
   fill($("week"), catalog.weeks.map((w) => [w.number, w.label]),
     catalog.weeks.some((w) => String(w.number) === asked) ? asked : catalog.current);
   fillTeams((q.get("team") || store.get("team") || "").toUpperCase());
+  fillSignupTeams();
+  $("signup-division").addEventListener("change", fillSignupTeams);
 
   $("division").addEventListener("change", () => {
     store.set("div", div());
